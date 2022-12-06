@@ -105,7 +105,7 @@ export class DataDisplayComponent {
 ```
 In dit voorbeeld wordt de DataService-service geïnjecteerd in de constructor van de DataDisplayComponent-component. De component kan vervolgens gebruikmaken van de service om gegevens op te halen van een server en deze weer te geven aan de gebruiker. Door dependency injection te gebruiken, hoeft de component zich niet druk te maken over hoe de service werkt of hoe de server wordt bereikt; de service is gewoon een afhankelijkheid die de component krijgt toegewezen en die hij kan gebruiken om zijn taak uit te voeren.
 
-
+## Data binding
 Data binding is het proces waarbij data wordt gekoppeld aan de HTML-structuur van een Angular-app. Data binding maakt het mogelijk om data te laten reageren op gebruikersinteracties en om data te laten wijzigen wanneer de app-gegevens veranderen.
 
 Er zijn twee soorten data binding in Angular: interpolation en property binding. Interpolation is de meest eenvoudige manier om data binding te gebruiken en werkt door data te plaatsen tussen dubbele accolades in de HTML-markup van een app. Bijvoorbeeld:
@@ -127,3 +127,72 @@ Property binding werkt op een soortgelijke manier, maar gebruikt de []-syntax om
 <button [disabled]="isButtonDisabled">Klik hier</button>
 ```
 In dit voorbeeld wordt de waarde van het userInput-veld gebonden aan de value-eigenschap van het input-element, en de isButtonDisabled-variabele gebonden aan de disabled-eigenschap van de button-element. Wanneer de waarde van de variabelen verandert, worden de elementen automatisch bijgewerkt om de nieuwe waarden weer te geven.
+
+
+
+## Observables 
+In Angular zijn observables speciale objecten die data-streams bevatten die kunnen worden gebruikt om gebruikersinteracties en andere gebeurtenissen te volgen. Observables kunnen worden gekoppeld aan componenten en andere onderdelen van een app en kunnen worden gebruikt om de app te laten reageren op gebeurtenissen.
+
+Observables zijn nuttig omdat ze asynchrone data-streams kunnen beheren en omdat ze ondersteuning bieden voor operaties zoals filtering, mapping en combineren van data. Bijvoorbeeld, hier is een observable die een getal elke seconde emitteert:
+
+```javascript
+// Dit is een observable die elke seconde een getal emitteert
+const numbers = interval(1000);
+
+// Abonneer je op de observable om de getallen te ontvangen
+numbers.subscribe(number => {
+  console.log(number);
+});
+```
+// Dit zou elke seconde een nieuw getal loggen, bijvoorbeeld: 0, 1, 2, 3, 4, etc.
+In dit voorbeeld wordt de `interval`-functie gebruikt om een observable te maken die elke seconde een nieuw getal emitteert. Door te abonneren op de observable, kun je de getallen ontvangen en er iets mee doen, zoals ze weergeven in een HTML-pagina of ze opslaan in een database.
+
+Observables zijn ook nuttig voor het afhandelen van gebruikersinteracties, zoals het klikken op een knop of het invoeren van tekst in een veld. Bijvoorbeeld, hier is een observable die gebeurtenissen van een `click`-event afhandelt:
+
+```javascript
+// Dit is een observable die gebeurtenissen van een click-event afhandelt
+const clicks = fromEvent(document, 'click');
+
+// Abonneer je op de observable om de gebeurtenissen te ontvangen
+clicks.subscribe(event => {
+  console.log('Er is geklikt op:', event.target);
+});
+```
+// Dit zou loggen waar op het document is geklikt, bijvoorbeeld:
+// "Er is geklikt op: HTMLButtonElement" of "Er is geklikt op: HTMLInputElement"
+In dit voorbeeld wordt de `fromEvent`-functie gebruikt om een observable te maken die gebeurtenissen van een `click`-event op het hele document afhandelt. Door te abonneren op de observable, kun je de gebeurtenissen ontvangen en er iets mee doen, zoals het uitvoeren van een bepaalde actie of het updaten van de interface.
+
+Observables zijn een belangrijk onderdeel van de Angular-ecosysteem en worden vaak gebruikt om asynchrone gegevens en gebeurtenissen af te handelen. Ze bieden ondersteuning voor veelgebruikte operaties, zoals filtering, mapping en combineren van data, en kunnen gemakkelijk worden gekoppeld aan componenten en andere onderdelen van een app.
+
+Een van de voordelen van observables is dat ze ondersteuning bieden voor het unsubscribe-patroon, waardoor je ervoor kunt zorgen dat observables worden opgeheven wanneer ze niet meer nodig zijn. Dit is belangrijk om te voorkomen dat observables geheugenlekken veroorzaken en om ervoor te zorgen dat de app soepel blijft werken.
+
+Bijvoorbeeld, hier is hoe je een observable kunt unsubscriben in een Angular-component:
+
+```javascript
+// Dit is een Angular-component met een observable
+@Component({
+  selector: 'app-my-component',
+  template: `
+    <p>De waarde van de observable is: {{ value }}</p>
+  `
+})
+export class MyComponent implements OnInit, OnDestroy {
+  value: any;
+  private subscription: Subscription;
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    // Maak een observable aan en abonneer je erop
+    this.subscription = this.dataService.getData().subscribe(value => {
+      this.value = value;
+    });
+  }
+
+  ngOnDestroy() {
+    // Unsubscribe van de observable als de component wordt vernietigd
+    this.subscription.unsubscribe();
+  }
+}
+```
+In dit voorbeeld wordt de observable gemaakt en geabonneerd op in de `ngOnInit`-methode van de component. De `subscription`-variabele wordt gebruikt om de abonnement op te slaan en deze later te unsubscriben in de `ngOnDestroy`-methode. Dit zorgt ervoor dat de observable wordt opgeheven wanneer de component wordt vernietigd, wat helpt om geheugenlekken te voorkomen en de app soepel te laten werken.
