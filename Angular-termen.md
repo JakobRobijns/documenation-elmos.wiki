@@ -202,3 +202,14 @@ In dit stuk documentatie zijn enkele van de meest voorkomende termen in Angular 
 
 Er zijn nog veel meer termen en concepten die niet in dit stuk documentatie zijn behandeld, maar deze geven wel een goed overzicht van de belangrijkste termen die je tegenkomt wanneer je met Angular werkt. Als je meer wilt leren over Angular en hoe je ermee kunt werken, kun je de officiële Angular-documentatie raadplegen of online tutorials en cursussen volgen om meer te weten te komen over dit populaire framework.
 
+* Officiële Angular-documentatie: https://angular.io/docs
+* Online tutorials en cursussen:
+  * https://angular.io/tutorial
+  * https://www.w3schools.com/angular/
+  * https://www.tutorialspoint.com/angular/
+  * https://www.udemy.com/courses/search/?q=angular
+  * https://www.codecademy.com/learn/learn-angular
+Deze links bieden toegang tot meer informatie over Angular en hoe je ermee kunt werken.
+
+
+
