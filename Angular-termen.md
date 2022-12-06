@@ -106,3 +106,24 @@ export class DataDisplayComponent {
 In dit voorbeeld wordt de DataService-service geïnjecteerd in de constructor van de DataDisplayComponent-component. De component kan vervolgens gebruikmaken van de service om gegevens op te halen van een server en deze weer te geven aan de gebruiker. Door dependency injection te gebruiken, hoeft de component zich niet druk te maken over hoe de service werkt of hoe de server wordt bereikt; de service is gewoon een afhankelijkheid die de component krijgt toegewezen en die hij kan gebruiken om zijn taak uit te voeren.
 
 
+Data binding is het proces waarbij data wordt gekoppeld aan de HTML-structuur van een Angular-app. Data binding maakt het mogelijk om data te laten reageren op gebruikersinteracties en om data te laten wijzigen wanneer de app-gegevens veranderen.
+
+Er zijn twee soorten data binding in Angular: interpolation en property binding. Interpolation is de meest eenvoudige manier om data binding te gebruiken en werkt door data te plaatsen tussen dubbele accolades in de HTML-markup van een app. Bijvoorbeeld:
+
+```javascript
+<!-- Dit is een Angular-template met interpolation -->
+<p>
+  Welkom, {{ user.name }}! Uw gebruikersnaam is {{ user.username }}.
+</p>
+```
+
+In dit voorbeeld wordt de naam en gebruikersnaam van de gebruiker weergegeven in de HTML-pagina door deze te binden aan de user-objectvariabele in de component. Wanneer de user-variabele verandert, worden de weergegeven gegevens automatisch bijgewerkt om de nieuwe waarden te tonen.
+
+Property binding werkt op een soortgelijke manier, maar gebruikt de []-syntax om data te binden aan eigenschappen van HTML-elementen in plaats van aan de elementen zelf. Bijvoorbeeld:
+
+```javascript
+<!-- Dit is een Angular-template met property binding -->
+<input type="text" [value]="userInput">
+<button [disabled]="isButtonDisabled">Klik hier</button>
+```
+In dit voorbeeld wordt de waarde van het userInput-veld gebonden aan de value-eigenschap van het input-element, en de isButtonDisabled-variabele gebonden aan de disabled-eigenschap van de button-element. Wanneer de waarde van de variabelen verandert, worden de elementen automatisch bijgewerkt om de nieuwe waarden weer te geven.
