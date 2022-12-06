@@ -60,4 +60,49 @@ const user: { name: string, age: number } = {
 ```
 In TypeScript worden de type-annotaties gebruikt om de gegevenstypes van functieparameters en variabelen te specificeren. Dit maakt het makkelijker om de code te lezen en te begrijpen en helpt om fouten te voorkomen tijdens het compileren van de code.```
 
+## Dependency injection
+Dependency injection is een belangrijk concept in Angular waarbij components afhankelijkheden krijgen toegewezen via een injectie-mechanisme in plaats van dat ze de afhankelijkheden zelf moeten zoeken en instellen. Dit maakt het makkelijker om componenten te testen en te onderhouden en verbetert de algehele architectuur van de applicatie.
+
+Om dependency injection te gebruiken in Angular, moet je eerst een service maken die een specifieke taak uitvoert. Bijvoorbeeld, hier is een service die gegevens ophaalt van een server en deze teruggeeft aan de caller:
+
+```javascript
+// Dit is een Angular-service die gegevens ophaalt van een server
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+  // Deze functie haalt gegevens op van een server en geeft deze terug
+  getData(): Observable<any> {
+    // Stel een HTTP-request samen en stuur deze naar de server
+    return this.http.get('http://example.com/data');
+  }
+}
+```
+Nadat de service is gemaakt, kun je deze gebruiken in een component door de service in te injecteren via de constructor van de component. Bijvoorbeeld:
+
+```javascript
+// Dit is een Angular-component dat gegevens ophaalt van een server via een service
+@Component({
+  selector: 'app-data-display',
+  template: `
+    <div *ngIf="data">
+      {{ data }}
+    </div>
+  `
+})
+export class DataDisplayComponent {
+  data: any;
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    // Haal gegevens op van de server via de service en sla deze op in de component
+    this.dataService.getData().subscribe(data => {
+      this.data = data;
+    });
+  }
+}
+```
+In dit voorbeeld wordt de DataService-service geïnjecteerd in de constructor van de DataDisplayComponent-component. De component kan vervolgens gebruikmaken van de service om gegevens op te halen van een server en deze weer te geven aan de gebruiker. Door dependency injection te gebruiken, hoeft de component zich niet druk te maken over hoe de service werkt of hoe de server wordt bereikt; de service is gewoon een afhankelijkheid die de component krijgt toegewezen en die hij kan gebruiken om zijn taak uit te voeren.
+
 
