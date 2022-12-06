@@ -209,6 +209,7 @@ Er zijn nog veel meer termen en concepten die niet in dit stuk documentatie zijn
   * https://www.tutorialspoint.com/angular/
   * https://www.udemy.com/courses/search/?q=angular
   * https://www.codecademy.com/learn/learn-angular
+
 Deze links bieden toegang tot meer informatie over Angular en hoe je ermee kunt werken.
 
 
