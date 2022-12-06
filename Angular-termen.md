@@ -196,3 +196,9 @@ export class MyComponent implements OnInit, OnDestroy {
 }
 ```
 In dit voorbeeld wordt de observable gemaakt en geabonneerd op in de `ngOnInit`-methode van de component. De `subscription`-variabele wordt gebruikt om de abonnement op te slaan en deze later te unsubscriben in de `ngOnDestroy`-methode. Dit zorgt ervoor dat de observable wordt opgeheven wanneer de component wordt vernietigd, wat helpt om geheugenlekken te voorkomen en de app soepel te laten werken.
+
+## Ga verder
+In dit stuk documentatie zijn enkele van de meest voorkomende termen in Angular toegelicht. Angular is een populair framework voor het ontwikkelen van front-end webapplicaties en gebruikt termen zoals modules, components, services, observables, dependency injection en data binding om de app-architectuur en het ontwikkelproces te beheren. Deze termen zijn belangrijk om te begrijpen als je met Angular werkt, omdat ze de basis vormen voor hoe de app werkt en hoe je deze kunt ontwikkelen en onderhouden.
+
+Er zijn nog veel meer termen en concepten die niet in dit stuk documentatie zijn behandeld, maar deze geven wel een goed overzicht van de belangrijkste termen die je tegenkomt wanneer je met Angular werkt. Als je meer wilt leren over Angular en hoe je ermee kunt werken, kun je de officiële Angular-documentatie raadplegen of online tutorials en cursussen volgen om meer te weten te komen over dit populaire framework.
+
