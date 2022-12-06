@@ -110,7 +110,7 @@ Data binding is het proces waarbij data wordt gekoppeld aan de HTML-structuur va
 
 Er zijn twee soorten data binding in Angular: interpolation en property binding. Interpolation is de meest eenvoudige manier om data binding te gebruiken en werkt door data te plaatsen tussen dubbele accolades in de HTML-markup van een app. Bijvoorbeeld:
 
-```javascript
+```html
 <!-- Dit is een Angular-template met interpolation -->
 <p>
   Welkom, {{ user.name }}! Uw gebruikersnaam is {{ user.username }}.
@@ -121,7 +121,7 @@ In dit voorbeeld wordt de naam en gebruikersnaam van de gebruiker weergegeven in
 
 Property binding werkt op een soortgelijke manier, maar gebruikt de []-syntax om data te binden aan eigenschappen van HTML-elementen in plaats van aan de elementen zelf. Bijvoorbeeld:
 
-```javascript
+```html
 <!-- Dit is een Angular-template met property binding -->
 <input type="text" [value]="userInput">
 <button [disabled]="isButtonDisabled">Klik hier</button>
