@@ -10,5 +10,3 @@ Liskov Substitution Principle (LSP): Subtypen moeten substitueerbaar zijn voor h
 Interface Segregation Principle (ISP): Clients mogen niet afhankelijk zijn van interfaces die ze niet gebruiken. Dit betekent dat een klasse niet methoden hoeft te implementeren die het niet nodig heeft.
 
 Dependency Inversion Principle (DIP): Hoog niveau-modules mogen niet afhankelijk zijn van lage niveau-modules. Beide moeten afhankelijk zijn van abstracties. Dit betekent dat je code afhankelijk zou moeten zijn van abstracties (zoals interfaces), in plaats van concrete implementaties.
-
-Door deze principes te volgen, kun je je software op een manier ontwerpen die flexibeler, onderhoudbaarder en schaalbaarder is. Dit is vooral handig voor IT consultants die gevraagd worden naar hun kennis van SOLID tijdens een sollicitatieproces, omdat het aantoont dat ze bekend zijn met belangrijke concepten voor het ontwerpen en onderhouden van software.
